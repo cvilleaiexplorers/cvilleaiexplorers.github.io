@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cville AI Explorers</title>
+  <meta name="description" content="Building with AI in Charlottesville, Virginia">
+  <meta name="theme-color" content="#070d1a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/meetups.js"></script>
+  <script defer src="assets/next-meetup.js"></script>
+  <script defer src="assets/page.js"></script>
+  <script defer src="assets/field.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#meetups">Skip to recent meetups</a>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <h1><span>Cville <span class="ai">AI</span></span> <span>Explorers</span></h1>
+        <p class="tagline">Building with AI in Charlottesville, Virginia</p>
+        <p class="lead">We’re a group of builders, learners, and enthusiasts who gather to build practical AI applications and tools.</p>
+        <div class="actions">
+          <a class="btn" href="https://www.meetup.com/cville-tech/" target="_blank" rel="noopener">Join on Meetup <svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="link" href="https://cville.slack.com/archives/C08DTL1TS1K" target="_blank" rel="noopener">Cville Slack <svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <section class="event" id="next-meetup" data-state="tba" aria-labelledby="next-label">
+        <div class="eyebrow"><h2 id="next-label">Next meetup</h2><span id="number"></span></div>
+        <a id="date-link" href="https://www.meetup.com/cville-tech/" target="_blank" rel="noopener">
+          <span id="date">TBA</span><span id="weekday"></span>
+        </a>
+        <div id="details" hidden>
+          <h3 id="topic"></h3>
+          <div class="facts">
+            <p><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2"/></svg><span id="when"></span></p>
+            <p><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z"/></svg><span id="where"></span></p>
+          </div>
+          <p id="summary"></p>
+        </div>
+        <p id="cadence">We meet monthly, usually at Studio IX, 969&nbsp;2nd&nbsp;St&nbsp;SE.</p>
+        <div class="actions">
+          <a class="btn" id="rsvp" href="https://www.meetup.com/cville-tech/" target="_blank" rel="noopener"><span>Check Meetup page</span><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="link" id="calendar" download="cville-ai-explorers.ics" hidden><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM8 2v6m8-6v6M3 11h18m-9 2v6m-3-3h6"/></svg> Add to calendar</a>
+        </div>
+        <p class="welcome">New to AI? You’re welcome here.</p>
+      </section>
+    </div>
+    <div class="landscape">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <button id="motion" type="button" aria-label="Pause animation" hidden>
+        <svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="bar" aria-label="Main">
+    <div class="wrap">
+      <a class="wordmark" href="#top">Cville <span class="ai">AI</span> Explorers</a>
+      <button id="menu" type="button" aria-controls="links" aria-expanded="false">Menu <svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+      <div id="links">
+        <a href="#meetups">Meetups</a>
+        <a href="#about">About</a>
+        <a href="#join">Join</a>
+      </div>
+      <a class="btn" href="https://www.meetup.com/cville-tech/" target="_blank" rel="noopener">Join on Meetup <svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </nav>
+  <main>
+    <section class="wrap venue" aria-labelledby="venue-title">
+      <svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z"/></svg>
+      <h2 id="venue-title">Where we meet</h2>
+      <p>We meet monthly, usually at <strong>Studio IX</strong>, 969&nbsp;2nd&nbsp;St&nbsp;SE.</p>
+      <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Studio+IX+969+2nd+St+SE+Charlottesville+VA" target="_blank" rel="noopener">Get directions <svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </section>
+    <section class="wrap block recent" id="meetups">
+      <h2>Recent meetups</h2>
+      <ol id="cards"></ol>
+      <a class="link" href="past-meetups.html">All past meetups <svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+    </section>
+    <section class="wrap block about" id="about">
+      <div>
+        <h2>About us</h2>
+        <ul>
+          <li>Build practical AI applications and tools</li>
+          <li>Share technical knowledge and implementation experiences</li>
+          <li>Learn about and explore emerging AI technologies</li>
+          <li>Discover ways to enhance productivity and creativity</li>
+          <li>Support each other in creating AI-powered solutions</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Our mission</h3>
+        <p>Our mission is to foster a community where people can develop AI building skills through hands-on projects, technical sharing, and collaborative learning, and discover practical ways to integrate AI tools into their work and daily lives.</p>
+        <p>While our focus is on active building and implementation, we welcome anyone interested in learning these skills.</p>
+        <h3>Activities</h3>
+        <ul>
+          <li>Exploring modern AI platforms and workflow tools</li>
+          <li>Technical demos and talks from AI builders</li>
+          <li>Technical book discussions and learning circles</li>
+          <li>Collaborative building sessions and group projects</li>
+        </ul>
+      </div>
+    </section>
+    <section id="join">
+      <div class="wrap block join-grid">
+        <div>
+          <h2>Join us</h2>
+          <p>Whether you’re actively building AI applications or eager to learn how, there’s a place for you in our community. We emphasize practical skills and implementation while maintaining an inclusive environment for learning.</p>
+          <div class="actions">
+          <a class="btn" href="https://www.meetup.com/cville-tech/" target="_blank" rel="noopener">Join on Meetup <svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="link" href="https://cville.slack.com/archives/C08DTL1TS1K" target="_blank" rel="noopener">Cville Slack <svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        </div>
+        <div>
+          <h3>Get involved</h3>
+          <ul>
+            <li>Attend our meetups</li>
+            <li>Share your AI experiences</li>
+            <li>Collaborate with other members</li>
+            <li>Present your projects or findings</li>
+            <li>Learn from peers</li>
+          </ul>
+          <p class="present">Want to present? Post in <a href="https://cville.slack.com/archives/C08DTL1TS1K" target="_blank" rel="noopener">#cvilleaiexplorers on Cville Slack</a>.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap sponsor">
+      <h2>Our sponsor</h2>
+      <a class="sponsor__mark" href="https://www.studioix.co/" target="_blank" rel="noopener" aria-label="Studio IX">
+          <svg viewBox="60 70 1900 705" role="img" aria-hidden="true" focusable="false">
+            <defs><clipPath id="ix-x"><rect x="1690" y="287" width="270" height="250"/></clipPath></defs>
+            <path class="ix-frame" d="M1653.5 262V91.5H81.5v657.5h1572V563"/>
+            <g class="ix-studio">
+              <path d="M330 322c-16-17-38-23-67-23-42 0-72 21-72 51 0 34 31 47 71 59 41 12 74 25 74 61 0 34-31 55-74 55-36 0-63-15-80-38"/>
+              <path d="M372 299h206M475 299v238"/>
+              <path d="M629 287v153c0 60 35 85 87 85s88-25 88-85V287"/>
+              <path d="M897 299h75c86 0 122 53 122 113s-36 113-122 113h-75z"/>
+              <path d="M1182 287v250"/>
+              <ellipse cx="1391.5" cy="412" rx="126" ry="113"/>
+            </g>
+            <g class="ix-mark">
+              <path d="M1653.5 287v250"/>
+              <path clip-path="url(#ix-x)" d="M1722 277l216 270M1938 277l-216 270"/>
+            </g>
+          </svg>
+        </a>
+      <p>Studio IX is a coworking space in downtown Charlottesville, Virginia, designed for freelancers, entrepreneurs, and remote workers.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="footer-links">
+      <a href="https://github.com/cville/conduct" target="_blank" rel="noopener">Code of Conduct</a>
+      <a href="https://www.meetup.com/cville-tech/" target="_blank" rel="noopener">Charlottesville Technologists</a>
+      <a href="https://cville.slack.com/archives/C08DTL1TS1K" target="_blank" rel="noopener">Cville Slack</a>
+      <a href="https://github.com/cvilleaiexplorers" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top">Back to top <svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a>
+    </div>
+    <p>Designed with contributions from the <a href="https://www.cvaiex.org/cvaiex-events/2026-09-design-bakeoff/showcase/" target="_blank" rel="noopener">Cville AI Explorers Design Bake-Off</a> teams.</p>
+  </footer>
+</body>
+</html>

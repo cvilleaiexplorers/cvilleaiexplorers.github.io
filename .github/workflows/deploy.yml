@@ -1,12 +1,21 @@
 name: Deploy to GitHub Pages
 
+# Publishes site/ to the gh-pages branch, which serves www.cvaiex.org.
+# The daily run refreshes the next-meetup card from Meetup's public calendar.
 on:
   push:
     branches:
-      - main  # Set this to your default branch
+      - main
+  schedule:
+    - cron: '17 10 * * *'  # daily, about 5–6 AM Eastern
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -14,21 +23,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+      - name: Test the meetup fetcher (offline)
+        run: python3 scripts/test_fetch_next_meetup.py
 
-      - name: Install dependencies
-        run: npm ci --legacy-peer-deps
-
-      - name: Build
-        run: npm run build
+      - name: Refresh the next meetup from Meetup's calendar
+        # If Meetup is unreachable, the committed site/assets/next-meetup.js is deployed as is.
+        run: python3 scripts/fetch_next_meetup.py || echo "::warning::Meetup refresh failed; deploying the committed next-meetup.js"
 
       - name: Add .nojekyll file
-        run: touch out/.nojekyll
+        run: touch site/.nojekyll
 
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: out # The folder the action should deploy
+          folder: site
