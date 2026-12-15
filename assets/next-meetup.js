@@ -6,5 +6,5 @@ window.NEXT_MEETUP = {
   "end": "2027-01-27T20:00:00",
   "venue": "Studio IX — 969 2nd St SE, Charlottesville, VA",
   "url": "https://www.meetup.com/cville-tech/events/317788653/",
-  "fetchedAt": "2026-12-14T06:18:45+00:00"
+  "fetchedAt": "2026-12-15T07:11:59+00:00"
 };

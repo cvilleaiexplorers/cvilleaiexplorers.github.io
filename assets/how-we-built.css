@@ -1,0 +1,78 @@
+/* The gallery uses the site's self-hosted fonts and base palette. */
+.build-story header, .build-story main, .build-story footer {
+  width: min(89%, 72rem);
+  margin-inline: auto;
+}
+.build-story header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+.build-story .wordmark { text-decoration: none; font-size: 1.9rem; }
+.build-story main { font-size: 1.125rem; line-height: 1.48; }
+.story-intro, .story-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+}
+.story-intro { padding-block: clamp(2.5rem, 5vw, 4.8rem); align-items: center; }
+.story-intro .label { font-size: .84rem; letter-spacing: .13em; }
+.story-intro h1 {
+  font-size: clamp(4rem, 8.4vw, 7.65rem);
+  line-height: .86;
+  letter-spacing: -.014em;
+  margin: .92rem 0 0 -.025em;
+}
+.story-text { font-size: clamp(1.1rem, 1.52vw, 1.35rem); text-wrap: pretty; }
+.story-text p { color: #ccd6e6; }
+.story-text p + p { margin-top: 1rem; }
+.designs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.8rem 1.6rem;
+  padding-bottom: 3rem;
+}
+.designs img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 5px;
+  border: 1px solid #364763;
+  margin-bottom: 1.1rem;
+}
+.designs a { display: block; text-decoration: none; }
+.designs a:hover img { border-color: #abc8ff; }
+.designs h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  font: 600 clamp(1.3rem, 1.8vw, 1.52rem)/1.13 "Sofia Sans", sans-serif;
+  text-transform: none;
+}
+.designs .icon { width: 1.15rem; height: 1.15rem; color: var(--haze); }
+.designs p { font-size: 1.065rem; text-wrap: pretty; }
+.designs .team { font-size: .99rem; color: #a7c8ff; font-weight: 600; margin: .38rem 0 .78rem; }
+.story-notes { padding-block: 2.5rem; border-block: 1px solid var(--rule); }
+.story-notes h2 { font-size: 2.35rem; line-height: 1; margin-bottom: .8rem; }
+@media (max-width: 960px) {
+  .designs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-intro { grid-template-columns: 1fr; gap: 1.35rem; }
+  .story-text { max-width: 62ch; }
+  .story-intro br { display: none; }
+}
+@media (max-width: 640px) {
+  .build-story header a { font-size: .93rem; }
+  .build-story header .wordmark { font-size: 1.42rem; }
+  .designs, .story-notes { grid-template-columns: 1fr; gap: 2rem; }
+  .story-intro h1 { font-size: clamp(3.75rem, 16vw, 5.25rem); }
+  .story-intro br { display: block; }
+  .story-intro .label { font-size: .76rem; }
+  .story-intro { padding-block: 2.2rem; }
+  .designs { padding-bottom: 2rem; }
+  .designs h2 { font-size: 1.45rem; }
+}
