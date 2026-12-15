@@ -149,7 +149,6 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
 #links a { padding-block: .8rem; }
 #links a:hover { text-decoration: underline; }
 .bar .btn { font-size: .94rem; min-height: 2.5rem; padding: .5rem .9rem; }
-#menu { display: none; }
 .venue { display: flex; align-items: center; gap: 1.65rem; padding-block: 2.5rem; border-bottom: 1px solid var(--rule); }
 .venue > .icon { width: 2rem; height: 2rem; color: var(--haze); }
 .venue h2 { font-size: clamp(2rem, 3vw, 3rem); flex: none; }
@@ -289,15 +288,22 @@ footer p a { color: inherit; }
   .event .link { gap: .32em; }
   .welcome { font-size: .9rem; margin-top: .65rem; }
   #motion { bottom: 1.5rem; right: 4%; }
-  .bar .wrap { min-height: 3.8rem; gap: 1rem; }
-  .wordmark { font-size: 1.52rem; }
-  #menu { display: inline-flex; gap: .4rem; align-items: center; min-height: 2.8rem; padding: 0; font-size: .96rem; }
-  .bar .btn { padding: .45rem .7rem; font-size: .875rem; }
-  .bar .btn .icon { display: none; }
-  #links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--night); border-bottom: 1px solid var(--rule); padding-inline: 5%; justify-content: space-between; }
-  #menu[aria-expanded="true"] + #links { display: flex; }
-  #links a { padding: 1rem .5rem; }
-  .venue { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding-block: 2rem; }
+  /* Reserve space for the header so it never covers the venue heading on reveal. */
+  .hero + .bar {
+    position: fixed;
+    inset: 0 0 auto;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .hero + .bar.past-hero { visibility: visible; opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero + .bar.past-hero { transition: opacity 180ms ease-out; }
+  }
+  .bar .wrap { min-height: 3.5rem; gap: .75rem; }
+  .bar .wordmark { display: flex; align-items: center; gap: .15em; min-height: 2.75rem; font-size: clamp(1.35rem, 6.8vw, 1.8rem); }
+  .bar .btn { min-height: 2.75rem; padding: .45rem .7rem; font-size: .875rem; }
+  .bar .btn .icon, #links { display: none; }
+  .venue { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding-block: 4.5rem 2rem; }
   .venue p { grid-area: 2/1/3/3; font-size: 1.07rem; max-width: none; }
   .venue h2 { font-size: 2.28rem; }
   .block { padding-block: 2.75rem; }
@@ -333,13 +339,9 @@ footer p a { color: inherit; }
   .event .actions { gap: 1em; font-size: .9rem; }
   .event .btn { padding-inline: .65rem; }
   .facts { font-size: .91rem; gap: .2rem .8rem; }
-  .bar .wrap { gap: .8rem; }
 }
 @media (max-width: 380px) {
   .intro .actions { gap: 1rem; }
-  .bar .wrap { gap: .65rem; }
-  .wordmark { font-size: 1.35rem; }
-  #menu .icon { display: none; }
   .event .actions { gap: .6rem; }
   .event .link { font-size: .88rem; }
   .venue { gap: .6rem; }
@@ -348,7 +350,6 @@ footer p a { color: inherit; }
   .event .actions { font-size: .875rem; }
   .event .actions .icon { display: none; }
   .intro .actions, .join-grid .actions { font-size: .94rem; gap: .7rem; }
-  .wordmark { font-size: 1.17rem; }
   #date { font-size: 2.85rem; }
   .bar .btn { padding: .4rem; }
   .facts { display: grid; }
