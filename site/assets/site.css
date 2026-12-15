@@ -66,6 +66,7 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
 .wrap { width: min(86%, 78rem); margin-inline: auto; }
 .skip { position: fixed; left: 1rem; top: -6rem; padding: .7rem 1rem; background: var(--night); z-index: 10; }
 .skip:focus { top: 1rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .actions, .btn, .link { display: flex; align-items: center; }
 .actions { flex-wrap: wrap; gap: .5rem 1.55rem; margin-top: 1.65rem; }
@@ -103,8 +104,9 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   min-height: min(69svh, 52rem);
 }
 .intro h1 { font-size: clamp(7.75rem, min(11.5vw, 19svh), 11.7rem); line-height: .8; letter-spacing: -.012em; margin-left: -.022em; }
-.ai { color: #91b9fc; }
-.intro h1 > span { display: block; }
+/* In the name, the letters that spell CvAIEx are blue */
+.key { color: #91b9fc; }
+.intro h1 .name > span { display: block; }
 .tagline { text-wrap: balance; margin-top: clamp(1.45rem, 2.4vw, 2.5rem); font-size: clamp(.8rem, 1.06vw, 1rem); letter-spacing: .135em; }
 .lead { max-width: 26em; margin-top: 1rem; font-size: clamp(1.16rem, 1.46vw, 1.42rem); line-height: 1.36; text-wrap: pretty; }
 .intro .btn { background: transparent; color: var(--mist); border: 1px solid #89a3cd; }
@@ -271,7 +273,7 @@ footer p a { color: inherit; }
   .hero { --ridge: clamp(8rem, 19svh, 12rem); }
   .hero-grid { min-height: auto; display: block; padding-top: clamp(1.65rem,5svh,3.5rem); }
   .intro h1 { font-size: min(15vw,5.5rem); line-height: .93; }
-  .intro h1 span { display: inline; }
+  .intro h1 .name > span { display: inline; }
   .tagline { font-size: clamp(.68rem, 2.95vw, .89rem); margin-top: .8rem; letter-spacing: .095em; }
   .lead { font-size: 1.075rem; margin-top: .8rem; }
   .actions { margin-top: 1.05rem; gap: .45rem 1.4rem; }
