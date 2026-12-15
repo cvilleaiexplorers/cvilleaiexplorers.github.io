@@ -1,25 +1,13 @@
 (() => {
   "use strict";
   const byId = id => document.getElementById(id);
-  const menu = byId("menu");
-  const bar = menu.closest("nav");
-  function toggleMenu(open) {
-    menu.setAttribute("aria-expanded", String(open));
-    menu.firstChild.nodeValue = open ? "Close " : "Menu ";
+  const hero = document.querySelector(".hero");
+  if (hero && window.IntersectionObserver) {
+    const bar = document.querySelector(".bar");
+    new IntersectionObserver(([entry]) => {
+      bar.classList.toggle("past-hero", !entry.isIntersecting);
+    }).observe(hero);
   }
-  menu.addEventListener("click", () => toggleMenu(menu.getAttribute("aria-expanded") !== "true"));
-  document.addEventListener("click", e => {
-    if (!menu.contains(e.target) && menu.getAttribute("aria-expanded") === "true") toggleMenu(false);
-  });
-  bar.addEventListener("focusout", e => {
-    if (e.relatedTarget && !bar.contains(e.relatedTarget)) toggleMenu(false);
-  });
-  bar.addEventListener("keydown", e => {
-    if (e.key === "Escape") {
-      toggleMenu(false);
-      menu.focus();
-    }
-  });
 
   // Format local calendar fields without shifting the date to the visitor's zone.
   const fmt = (date, options) => new Date(date.slice(0, 10) + "T12:00:00Z")
