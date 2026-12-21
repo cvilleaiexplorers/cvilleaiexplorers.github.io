@@ -239,7 +239,9 @@ footer p a { color: inherit; }
 #history time { font: 450 2.1rem/1.1 var(--display); text-transform: uppercase; color: var(--mist); }
 #history h2 { font: 600 1.56rem/1.18 "Sofia Sans", sans-serif; text-transform: none; color: var(--mist); }
 #history p { font-size: 1.08rem; }
-#history a { align-self: start; padding-block: .5rem; }
+#history li > a { align-self: start; padding-block: .5rem; }
+#history .permalink { text-decoration: none; }
+#history .permalink:hover time { color: white; text-decoration: underline 1px; text-underline-offset: .12em; }
 #history { border-bottom: 1px solid var(--rule); }
 
 @media (max-width: 1160px) {
@@ -334,7 +336,7 @@ footer p a { color: inherit; }
   #history .meta { flex-direction: row; gap: 1rem; margin-bottom: .9rem; }
   #history h2 { font-size: 1.45rem; }
   #history p { font-size: 1rem; }
-  #history a { display: inline-block; margin-top: .7rem; }
+  #history li > a { display: inline-block; margin-top: .7rem; }
 }
 @media (max-width: 450px) {
   .hero-grid { padding-top: 1.45rem; }
