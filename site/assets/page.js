@@ -117,7 +117,11 @@
     if (history) {
       item.id = id;
       const meta = element("div", "", "meta");
-      meta.append(date, label);
+      const permalink = element("a", "", "permalink");
+      permalink.href = "#" + id;
+      permalink.title = "Link to this meetup";
+      permalink.append(date);
+      meta.append(permalink, label);
       const copy = element("div");
       copy.append(element("h2", m.title), element("p", m.speakers, "speakers"), element("p", m.summary));
       link.href = m.url;
